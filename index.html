@@ -31,9 +31,15 @@
         /* Leave the reading column clear of the sketch. */
         @media screen and (min-width: 800px) {
             body {
-                background-image: url("/images/binary-margin.svg");
-                background-repeat: repeat-y;
-                background-position: right clamp(6px, 3vw, 48px) top;
+                position: relative;
+            }
+            body::after {
+                content: "";
+                position: absolute;
+                inset: 0 0 0 auto;
+                width: min(216px, calc((100% - 640px) / 2));
+                background: url("/images/binary-margin.svg") repeat right -22px top;
+                pointer-events: none;
             }
         }
 
