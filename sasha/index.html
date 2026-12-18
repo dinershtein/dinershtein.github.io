@@ -1,47 +1,57 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Александр Динерштейн — профессиональный игрок в го</title>
-<meta name="description" content="Александр Динерштейн, семикратный чемпион Европы по го. 103-й ход в партии с Ильёй Шикшиным на чемпионате Европы 2014 года.">
+<title>Alexander Dinerchtein — Professional Go Player</title>
+<meta name="description" content="Discover Alexander Dinerchtein, seven-time European Go Champion. Follow his 103rd move against Ilja Shikshin at the 2014 European Championship.">
 <link rel="icon" href="seal.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="cinema.css">
+<noscript><style>#opening{height:100svh}#sound{display:none}</style></noscript>
 <main>
- <section class="hero" id="top">
-  <header>
-   <img src="seal.png" alt="Го" width="46" height="46">
-   <button id="sound" aria-label="Звук камня" aria-pressed="false">
-    <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
-   </button>
-  </header>
-  <div class="title">
-   <h1>Александр Динерштейн</h1>
-   <div class="label">Профессиональный игрок в го <i></i> 3 дан</div>
-  </div>
-  <div class="scene">
-   <img src="goban.webp" alt="Фрагмент партии Александра Динерштейна с Ильёй Шикшиным на доске 19 × 19" fetchpriority="high">
-   <canvas width="2304" height="1536" aria-hidden="true"></canvas>
-  </div>
-  <a class="scroll" href="#game">Прокрутите для хода<svg viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></svg></a>
- </section>
- <section id="game">
-  <div class="label">Чемпионат Европы <i></i> Сибиу, 2014</div>
-  <h2>Ход 103</h2>
-  <p>Александр Динерштейн играет чёрными против Ильи Шикшина. Первые сто ходов борьба идёт в основном на левом краю доски. Теперь чёрные ставят камень на L9, в одном шаге по диагонали от центра.</p>
-  <p>Партия продлится ещё 96 ходов. Белые сдадутся.</p>
-  <a class="link" href="https://eurogofed.org/archives/sgf/egc/2014/ec/3-AlexandrDinerstein-IljaShikshin.sgf">Скачать партию в формате SGF ↓</a>
- </section>
- <section id="bio">
-  <img src="shell.webp" alt="Белые камни го в деревянной чаше" loading="lazy" width="1254" height="1254">
+ <div id="opening">
+  <section class="stage">
+   <canvas aria-label="Go board at the 2014 European Championship. Black plays L9." role="img"></canvas>
+   <div class="shade"></div>
+   <header>
+    <img src="seal.png" alt="Go" width="48" height="48">
+    <nav><a href="#player">The Player</a><a href="#game">The Game</a></nav>
+    <button id="sound" aria-label="Stone sound" aria-pressed="false">
+     <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+    </button>
+   </header>
+   <div class="name">
+    <h1>Alexander<br>Dinerchtein</h1>
+    <p>Professional Go Player</p>
+    <div>3p <i></i> Seven-time European Champion</div>
+   </div>
+   <a class="scroll" href="#player"><svg viewBox="0 0 36 36"><path d="M18 5v25m-8-8 8 8 8-8"/></svg>Scroll to make a move</a>
+  </section>
+ </div>
+ <section id="player" class="chapter">
+  <figure>
+   <img src="match.jpg" width="500" height="357" alt="Alexander Dinerchtein seated on the right, playing Lee Chang-ho">
+   <figcaption>Lee Chang-ho and Alexander Dinerchtein &nbsp; · &nbsp; <a href="https://commons.wikimedia.org/wiki/File:Changho-Dinerchtein.jpg">A. Dinerchtein</a> / <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
+  </figure>
   <article>
-   <div class="label">Об игроке</div>
-   <h2>Семикратный<br>чемпион Европы</h2>
-   <p>Александр родился в Казани в 1980 году. В шесть лет он научился играть в го, а в 1999 году впервые стал чемпионом Европы. На том турнире он выиграл все десять партий.</p>
-   <p>Ещё шесть титулов Александр завоевал в 2000, 2002, 2003, 2004, 2005 и 2009 годах. Он обладатель 3-го профессионального дана Корейской ассоциации го.</p>
-   <a class="link" href="https://eurogofed.org/archives/egc/en/stats/adinerstein/">Все партии в архиве чемпионата ↗</a>
+   <small>01 &nbsp; / &nbsp; The Player</small>
+   <h2>Seven European<br>titles</h2>
+   <p>Alexander Dinerchtein learned Go at six in Kazan. In 1999, he won all ten games at the European Championship to claim his first title.</p>
+   <p>He won again in 2000, then four years in a row from 2002 through 2005. His seventh title came in 2009. In South Korea, Alexander earned the professional rank of 3 dan with the Korean Baduk Association.</p>
+   <a class="link" href="https://eurogofed.org/archives/egc/en/stats/adinerstein/">Explore the tournament archive ↗</a>
+  </article>
+ </section>
+ <section id="game" class="chapter">
+  <img src="shell.webp" alt="Clamshell Go stones in a polished wooden bowl" loading="lazy" width="1254" height="1254">
+  <article>
+   <small>02 &nbsp; / &nbsp; The Game</small>
+   <h2>Move 103</h2>
+   <p>Sibiu, Romania · 8 August 2014</p>
+   <p>The opening scene takes you inside Alexander’s third-round game against Ilja Shikshin at the European Championship.</p>
+   <p>Playing Black, Alexander played move 103 at L9, one diagonal step from the center. Ninety-six moves later, White resigned.</p>
+   <a class="link" href="https://eurogofed.org/archives/sgf/egc/2014/ec/3-AlexandrDinerstein-IljaShikshin.sgf">Download the game record (SGF) ↓</a>
   </article>
  </section>
 </main>
-<footer>Александр Динерштейн <a href="#top">Наверх ↑</a></footer>
-<script src="board.js?v=2"></script>
+<footer>Alexander Dinerchtein <a href="#opening">Back to top ↑</a></footer>
+<script type="module" src="scene.js"></script>
 </html>
