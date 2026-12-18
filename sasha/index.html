@@ -5,8 +5,8 @@
 <title>Alexander Dinerchtein — Professional Go Player</title>
 <meta name="description" content="Discover Alexander Dinerchtein, seven-time European Go Champion. Follow his 103rd move against Ilja Shikshin at the 2014 European Championship.">
 <link rel="preload" href="cormorant.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="seal.png">
-<link rel="stylesheet" href="cinema.css?v=4">
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="cinema.css?v=5">
 <noscript><style>#opening{height:100svh}#sound{display:none}</style></noscript>
 <div class="backdrop"><canvas aria-label="Go board at the 2014 European Championship. Black plays L9." role="img"></canvas></div>
 <main>
@@ -14,18 +14,29 @@
   <section class="stage">
    <div class="shade"></div>
    <header>
-    <img src="seal.png" alt="Go" width="48" height="48">
+    <img src="mark.svg" alt="AD" width="70" height="45">
     <nav><a href="#player">The Player</a><a href="#game">The Game</a></nav>
     <button id="sound" aria-label="Stone sound" aria-pressed="false">
      <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
     </button>
    </header>
    <div class="name">
-    <h1><span>Alexander</span> <span>Dinerchtein</span></h1>
     <p>Professional Go Player</p>
+    <h1><span>Alexander</span> <span>Dinerchtein</span></h1>
+
     <div>3p <i></i> Seven-time European Champion</div>
    </div>
    <a class="scroll" href="#player"><svg viewBox="0 0 36 36"><path d="M18 5v25m-8-8 8 8 8-8"/></svg>Scroll to make a move</a>
+   <div class="transport">
+    <button id="play" aria-pressed="false">
+     <svg viewBox="0 0 50 50" aria-hidden="true">
+      <circle cx="25" cy="25" r="23"/><circle class="meter" cx="25" cy="25" r="23" pathLength="1"/>
+      <path class="off" d="M21 17 33 25 21 33Z"/><path class="on" d="M19 18h4v14h-4zM27 18h4v14h-4z"/>
+     </svg>
+     <span>Play the move</span>
+    </button>
+   </div>
+   <div class="notation" aria-hidden="true"><span>Move 103</span>Black · L9</div>
   </section>
  </div>
  <section id="player" class="chapter">
@@ -54,5 +65,5 @@
  </section>
 </main>
 <footer>Alexander Dinerchtein <a href="#opening">Back to top ↑</a></footer>
-<script type="module" src="scene.js?v=4"></script>
+<script type="module" src="scene.js?v=5"></script>
 </html>
