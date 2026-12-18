@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Александр Динерштейн — профессиональный игрок в го</title>
+<meta name="description" content="Семикратный чемпион Европы, 3 профессиональный дан. Девять ходов из партии Александра Динерштейна с Ильёй Шикшиным в Сибиу.">
+<link rel="icon" href="seal.png">
+<link rel="stylesheet" href="style.css">
+<main>
+ <canvas aria-hidden="true"></canvas>
+ <header>
+  <img src="seal.png" alt="Го" width="48" height="48">
+  <button data-open="bio">Об игроке</button>
+  <button data-open="game">О партии</button>
+  <button class="round" id="sound" aria-label="Звук камней" aria-pressed="false">
+   <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+  </button>
+ </header>
+ <section>
+  <div class="rank">3 дан</div>
+  <h1>Александр<br>Динерштейн</h1>
+  <p>Профессиональный игрок в го<br>Семикратный чемпион Европы</p>
+ </section>
+ <footer>
+  <button id="advance"><span class="round"><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span><span id="hint">Прокрутите для хода</span></button>
+  <div class="controls">
+   <button id="prev" aria-label="Предыдущий ход"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+   <output></output>
+   <button id="next" aria-label="Следующий ход"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+ </footer>
+</main>
+<dialog id="bio">
+ <button class="close" aria-label="Закрыть">×</button>
+ <div class="rank">3 дан</div>
+ <h2>Александр Динерштейн</h2>
+ <p>Александр родился в Казани в 1980 году. В шесть лет он научился играть в го, а в 1999 году впервые стал чемпионом Европы. На том турнире он выиграл все десять партий.</p>
+ <p>Ещё шесть титулов Александр завоевал в 2000, 2002, 2003, 2004, 2005 и 2009 годах. Он обладатель 3-го профессионального дана Корейской ассоциации го.</p>
+ <a href="https://eurogofed.org/archives/egc/en/stats/adinerstein/" target="_blank" rel="noopener">Партии и результаты ↗</a>
+</dialog>
+<dialog id="game">
+ <button class="close" aria-label="Закрыть">×</button>
+ <div class="rank">Сибиу · 8 августа 2014</div>
+ <h2>Чемпионат Европы</h2>
+ <p>● &nbsp; Александр Динерштейн<br>○ &nbsp; Илья Шикшин</p>
+ <p>На доске виден левый верхний угол после 18-го хода. Прокручивайте вниз или нажимайте стрелки, чтобы проследить борьбу до 27-го хода. Прокрутка вверх возвращает предыдущую позицию.</p>
+ <p>Александр выиграл эту партию. Белые сдались после 199-го хода.</p>
+ <a href="https://eurogofed.org/archives/sgf/egc/2014/ec/3-AlexandrDinerstein-IljaShikshin.sgf">Скачать партию в формате SGF ↓</a>
+</dialog>
+<script src="board.js"></script>
+</html>
