@@ -1,3 +1,20 @@
+@font-face{font-family:Cormorant;src:url(cormorant.woff2) format("woff2");font-display:swap}
+.backdrop{position:fixed;inset:0;background:center/cover url(still.webp?v=4);pointer-events:none}
+main,footer{position:relative}
+html:not(.cinematic) .backdrop{mask-image:linear-gradient(black 55%,#0002 100%)}
+html:not(.cinematic) main{background:linear-gradient(transparent 65svh,#090807 103svh)}
+h1 span{display:block}
+.name p{display:flex;align-items:center;gap:.65em}
+.name p:before{content:"";width:1.5em;height:1px;background:#d9af72}
+@media(prefers-reduced-motion:no-preference){
+ h1 span,.name p,.name div{animation:appear 1.4s cubic-bezier(.16,1,.3,1) both}
+ h1 span+span{animation-delay:.13s}
+ .name p{animation-delay:.3s}
+ .name div{animation-delay:.42s}
+ .scroll path{animation:hint 2.8s ease-in-out infinite}
+ @keyframes appear{from{transform:translateY(38px);opacity:0;filter:blur(7px)}to{transform:none;opacity:1;filter:none}}
+ @keyframes hint{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:#090807;color:#fff4df;font:16px Arial,sans-serif}
 body,h1,h2,figure{margin:0}
@@ -7,17 +24,17 @@ svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linejoin:r
 [aria-pressed=false] .on,[aria-pressed=true] .off{display:none}
 a:hover,button:hover{color:#f6cb8d;border-color:#f6cb8d}
 #opening{height:320vh;height:320svh}
-.stage{height:100vh;height:100svh;position:sticky;top:0;overflow:hidden;background:center/cover url(still.webp);--side:6vw}
+.stage{height:100vh;height:100svh;position:sticky;top:0;overflow:hidden;--side:6vw}
 canvas,.shade{position:absolute;inset:0;width:100%;height:100%}
-.shade{background:linear-gradient(90deg,rgba(8,5,3,.91),rgba(12,7,3,.78) 34%,transparent 67%),linear-gradient(0deg,#070402ba,transparent 28%,transparent 62%,#070502e5)}
+.shade{background:linear-gradient(90deg,rgba(8,5,3,.91),rgba(12,7,3,.66) 32%,transparent 65%),linear-gradient(0deg,#070402ba,transparent 28%,transparent 62%,#070502e5)}
 header,footer,nav,.scroll,.name div{display:flex;align-items:center}
 header,footer{justify-content:space-between}
 header{position:absolute;inset:5.5% var(--side) auto;gap:3vw}
 header img{transform:rotate(-5deg)}
 nav{margin-left:auto;gap:3vw;font-size:15px;text-shadow:0 1px 5px #000}
-.name{position:absolute;left:var(--side);top:48%;transform:translateY(-50%)}
-h1,h2{font:400 min(8.7vw,15vh)/.94 'Times New Roman',serif;letter-spacing:-.055em}
-.name p{font:normal min(2.15vw,4vh) Georgia,serif;margin:1.25em 0 .45em}
+.name{position:absolute;left:var(--side);top:49%;transform:translateY(-50%)}
+h1,h2{font:400 min(9.15vw,15.75vh)/.88 Cormorant,serif;letter-spacing:-.051em}
+.name p{font:normal min(2.45vw,4.4vh) Cormorant,serif;margin:1.08em 0 .36em}
 .name div{gap:.8em;color:#e3c698;font-size:clamp(14px,1.22vw,22px)}
 i{background:currentColor;border-radius:50%;width:4px;height:4px}
 .scroll,small{font-size:11px;text-transform:uppercase;letter-spacing:.2em}
@@ -41,7 +58,7 @@ footer{border-top:1px solid #d7b17b42;margin:0 6vw;padding:35px 0;color:#d7b17b;
  .name p{font-size:5.2vw}
  .name div{font-size:clamp(13px,3.55vw,19px)}
  .shade{background:linear-gradient(180deg,#070402dd,#110903ad 40%,transparent 65%,#060401aa),linear-gradient(90deg,#09050275,transparent)}
- .stage{background-image:url(phone.webp)}
+ .backdrop{background-image:url(phone.webp?v=4)}
 }
 @media(max-width:760px){
  .chapter{display:block;padding:18vw 7vw}

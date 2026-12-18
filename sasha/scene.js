@@ -58,11 +58,11 @@ async function build(){
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(29,1,.25,40)
  scene.environment=environment()
  scene.environmentIntensity=.66
- const light=new T.SpotLight(0xffdfac,305,32,.87,1,2)
- light.position.set(-5,7,-4);light.target.position.set(1,0,1)
+ const light=new T.SpotLight(0xffdeac,360,32,.87,1,2)
+ light.position.set(-4,6,-6);light.target.position.set(1,0,1)
  light.castShadow=true;light.shadow.mapSize.set(2048,2048)
  light.shadow.bias=-.00015;light.shadow.normalBias=.008;light.shadow.camera.near=3
- scene.add(light,light.target,new T.HemisphereLight(0xfff6e8,0xffddb4,1.05))
+ scene.add(light,light.target,new T.HemisphereLight(0xfff6e8,0xffd5a5,.78))
  const img=new Image()
  img.src='grain.webp';await img.decode()
  const wood=texture(3072)
@@ -78,7 +78,7 @@ async function build(){
   wood.beginPath();wood.arc(toPixel(i),toPixel(j),11,0,Math.PI*2);wood.fill()
  }
  const map=surface(wood)
- const board=new T.Mesh(new T.PlaneGeometry(20,20),new T.MeshStandardMaterial({map,color:0xe6c6a9,roughness:.59,bumpMap:map,bumpScale:.0018}))
+ const board=new T.Mesh(new T.PlaneGeometry(20,20),new T.MeshStandardMaterial({map,color:0xd3a47e,roughness:.67,bumpMap:map,bumpScale:.0018}))
  board.rotation.x=-Math.PI/2;board.receiveShadow=true;scene.add(board)
  const curve=[]
  for(let i=0;i<=24;i++){
@@ -91,7 +91,7 @@ async function build(){
   const k=231+4*Math.sin(j*.39)+2*Math.cos(j*.85)+3*Math.sin(j*.07)
   shell.fillStyle='rgb('+k+','+(k-4)+','+(k-13)+')';shell.fillRect(0,j,1024,1)
  }
- const slate=new T.MeshStandardMaterial({color:0x131215,roughness:.34})
+ const slate=new T.MeshStandardMaterial({color:0x121113,roughness:.25})
  const ivory=new T.MeshPhysicalMaterial({map:surface(shell),roughness:.34,clearcoat:.32,clearcoatRoughness:.29})
  const shade=texture(128),grad=shade.createRadialGradient(64,64,3,64,64,63)
  grad.addColorStop(0,'#100500');grad.addColorStop(.55,'#190800bf');grad.addColorStop(1,'#18080000')
@@ -127,7 +127,7 @@ async function build(){
  uniform float focus;
  void main(){
   float d=10./(40.-texture2D(depth,v).x*39.75);
-  float blur=min(1.,max(0.,abs(d-focus)-.42)*.265);
+  float blur=min(1.,max(0.,abs(d-focus)-.27)*.46);
   vec3 c=texture2D(frame,v).rgb;
   if(blur>.025){
    for(int i=1;i<=16;i++){
@@ -136,7 +136,9 @@ async function build(){
    }
    c/=17.;
   }
-  c*=1.-.6*dot(v-.5,v-.5);
+  c*=1.-.88*dot(v-.5,v-.5);
+  c*=1.-.55*smoothstep(focus+1.,focus+5.,d);
+  c+=.006*(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5);
   gl_FragColor=vec4(c,1.);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -147,24 +149,30 @@ async function build(){
  const gl=renderer.getContext()
  const ext=gl.getExtension("WEBGL_debug_renderer_info")
  const software=ext&&/swiftshader|llvmpipe/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL))
+ const motion={entry:reduced?0:1,pan:0,lift:0}
+ if(software) motion.entry=0
  function render(){
   const p=reduced?.7:progress,approach=ease(p/.6),exit=ease((p-.7)/.3)
-  const angle=.88-.25*approach+.17*exit,tilt=(mobile?.56:.49)+.07*approach
-  const distance=(mobile?9.6:8.6)-1.6*approach-1.2*exit
-  const side=(mobile?-.5:-1.82)*(1-approach)+exit*.64
-  const forward=(mobile?-1.95:-.87)*(1-approach)+exit*1.05
+  const opening=1-approach
+  const intro=motion.entry*opening
+  const angle=1.14-.76*approach-.42*exit+.16*intro+motion.pan*opening
+  const tilt=(mobile?.46:.39)+.15*approach-.16*exit-.04*intro+motion.lift*opening
+  const distance=(mobile?7.3:6.25)-1.12*approach-.9*exit+.72*intro
+  const side=(mobile?-.88:-1.68)*opening+exit*1.12
+  const forward=(mobile?-1.6:-.86)*opening+exit*.96
   const dx=Math.sin(angle),dz=Math.cos(angle)
   const x=1+side*dz+forward*dx,z=1-side*dx+forward*dz
   camera.position.set(x+dx*distance*Math.cos(tilt),distance*Math.sin(tilt),z+dz*distance*Math.cos(tilt))
   camera.lookAt(x,0,z)
+  camera.rotateZ(-.105*opening+.065*exit)
   const t=Math.max(0,Math.min(1,(p-.055)/.505))
-  const height=(mobile?3.94:2.51)*(1-t**1.18)+(p>.56&&p<.605?.027*Math.sin((p-.56)*Math.PI/.045):0)
+  const height=(mobile?2.91:1.95)*(1-t**1.18)+(p>.56&&p<.605?.027*Math.sin((p-.56)*Math.PI/.045):0)
   move.position.set(1,.188+height,1)
   move.rotation.z=height*.075
   shadow.position.set(1+height*.55,.004,1+height*.4)
   shadow.material.opacity=Math.exp(-height*3.7)
   shadow.scale.setScalar(1+height)
-  uniforms.focus.value=distance-.2+.35*(1-approach)
+  uniforms.focus.value=distance-.24+(mobile?-.68:.06)*opening+1.24*intro-.45*Math.sin(approach*Math.PI)
   renderer.setRenderTarget(target);renderer.render(scene,camera)
   renderer.setRenderTarget(null);renderer.render(post,lens)
  }
@@ -175,18 +183,35 @@ async function build(){
   const budget=software?760000:W<800?1150000:2100000
   const ratio=Math.min(devicePixelRatio,1.65,Math.sqrt(budget/(W*H)))
   mobile=W/H<=.9
-  camera.aspect=W/H;camera.fov=mobile?40:29;camera.updateProjectionMatrix()
+  camera.aspect=W/H;camera.fov=mobile?36:29;camera.updateProjectionMatrix()
   renderer.setSize(W*ratio,H*ratio,false)
   target.setSize(canvas.width,canvas.height)
-  uniforms.pixel.value.set(.0016*H/W,.0016)
+  uniforms.pixel.value.set(.00255*H/W,.00255)
   render()
  }
  resize()
  new ResizeObserver(resize).observe(stage)
  if(!reduced){
+  if(!software&&scrollY<3){
+   const start=performance.now()
+   function enter(now){
+    motion.entry=(1-Math.min(1,Math.max(0,now-start)/2250))**3
+    render()
+    if(motion.entry>0)requestAnimationFrame(enter)
+   }
+   requestAnimationFrame(enter)
+  }
+  else motion.entry=0
+  if(!software && matchMedia('(pointer:fine)').matches){
+   const drift=(pan,lift)=>gsap.to(motion,{pan,lift,duration:1.4,ease:'power2.out',overwrite:'auto',onUpdate:render})
+   addEventListener('pointermove',e=>{
+    if(progress<.2)drift((e.clientX/innerWidth-.5)*.11,(e.clientY/innerHeight-.5)*.052)
+   })
+   document.addEventListener('pointerleave',()=>drift(0,0))
+  }
   document.documentElement.classList.add('cinematic')
   ScrollTrigger.refresh()
-  const timeline=gsap.timeline({scrollTrigger:{trigger:'#opening',start:'top top',end:'bottom bottom',scrub:true}})
+  const timeline=gsap.timeline({scrollTrigger:{trigger:'#opening',start:'top top',end:'bottom bottom',scrub:software?true:.38}})
   timeline.to({p:0},{p:1,duration:1,ease:'none',onUpdate:function(){
    progress=this.progress()
    if(previous<.56&&progress>=.56)strike()
@@ -194,6 +219,7 @@ async function build(){
   }},0).fromTo('#player',{opacity:0},{opacity:1,duration:.19},.81).to('.name,header,.scroll',{opacity:0,y:-68,duration:.21,ease:'power1.out'},0)
    .to('.shade',{opacity:.12,duration:.32},0)
    .to('.stage',{opacity:0,yPercent:-24,duration:.3,ease:'power1.in'},.7)
+   .to('.backdrop',{opacity:.105,filter:'blur(8px)',duration:.27,ease:'power1.inOut'},.73)
  }
 }
 build().catch(error=>{console.warn(error);document.documentElement.classList.remove("cinematic");canvas.hidden=true;qs('#opening').style.height='100svh';sound.hidden=true})
