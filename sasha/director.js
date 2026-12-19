@@ -129,31 +129,28 @@ const set=el('#set')
 function init(){
  const {cpu,update}=studio(el('#set canvas'))
  root.classList.add('film')
- const state={entry:scrollY>4?1:0,p:0,end:false,pan:0,lift:0}
- const draw=()=>update({...state})
- if(cpu)set.classList.add('soft')
- if(!state.entry){
-  const start=performance.now()
-  function open(t){
-   state.entry=Math.max(state.entry,Math.min(1,(t-start)/3000))
-   if(!cpu||state.entry===1||state.entry>.42&&!state.mid){state.mid=true;draw()}
-   if(state.entry<1)requestAnimationFrame(open)
-  }
-  requestAnimationFrame(open)
- }else draw()
+ const state={entry:0,p:0,end:false,pan:0,lift:0}
+ const canvas=el('#set canvas')
+ function draw(){
+  // Nothing is lit at rest, including on the way back to the top.
+  state.entry=state.end?1:Math.min(1,state.p/.16)
+  canvas.style.opacity=state.end?1:Math.min(1,state.p/.075)
+  update({...state})
+ }
+ draw()
  if(!cpu&&matchMedia('(pointer:fine)').matches){
   addEventListener('pointermove',e=>{
-   if(state.p>.2)return
+   if(!state.p||state.p>.2)return
    gsap.to(state,{pan:.095*(e.clientX/innerWidth-.5),lift:.034*(e.clientY/innerHeight-.5),duration:1.55,overwrite:true,onUpdate:draw})
   })
  }
  const sequence=gsap.timeline({scrollTrigger:{trigger:'#overture',start:'top top',end:'bottom bottom',scrub:cpu?true:.28}})
  sequence.to({}, {duration:1,onUpdate:function(){
   const p=this.progress()
-  if(p>.015)state.entry=1
   if(state.p<.61&&p>=.61)knock()
   state.p=p;draw()
- }},0).to('.mast',{yPercent:24,autoAlpha:0,duration:.2},0)
+ }},0).to('.mast',{top:'69%',duration:.12,ease:'power2.out'},0)
+ .to('.mast',{autoAlpha:0,duration:.13},.055)
  .to('.index,.scroll',{autoAlpha:0,duration:.12},0)
  .to('.move',{opacity:1,duration:.05},.575)
  .to('.move',{opacity:0,duration:.13},.73)

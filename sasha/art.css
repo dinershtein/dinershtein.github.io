@@ -37,15 +37,15 @@ nav{display:grid;place-content:center;height:100%;gap:2.3vh}
 nav a{font:clamp(28px,min(7.5vh,7.5vw),88px) Italiana,serif;text-transform:none;letter-spacing:0}
 nav small{display:inline-block;width:4em;vertical-align:middle}
 #dismiss{position:absolute;right:var(--edge);top:4%}
-#set{position:fixed;inset:0;pointer-events:none;background:center/cover url(opening.webp)}
-#set canvas{width:100%;height:100%;display:block}
+#set{position:fixed;inset:0;pointer-events:none;background:#000}
+#set canvas{opacity:0;width:100%;height:100%;display:block}
 #set.end{background:#000 url(closing.webp) center/cover}
 main{position:relative}
 #overture{height:100svh}
 .film #overture{height:335svh}
 .frame,.tableau{position:sticky;top:0;height:100svh;overflow:hidden}
 .frame{background:linear-gradient(180deg,#0009 0%,#0000 29%,transparent 55%,transparent 71%,#000d)}
-.mast{position:absolute;text-align:center;top:56%;width:100%;text-shadow:0 3px 22px #000b}
+.mast{position:absolute;text-align:center;top:50%;transform:translateY(-50%);width:100%;text-shadow:0 3px 22px #000b}
 .eyebrow{display:flex;align-items:center;justify-content:center;gap:22px;letter-spacing:.32em}
 .eyebrow:before,.eyebrow:after{content:'';width:48px;height:1px;background:#d7b17e9c}
 h1,h2,strong,.move span{font:400 5.85vw/1.05 Italiana,serif}
@@ -121,8 +121,6 @@ input{width:100%;accent-color:var(--gold);cursor:ew-resize}
 #finale p{color:var(--gold)}
 #finale a{bottom:7%}
 @media(max-aspect-ratio: .94){
- #set:not(.end){background-image:url(vertical.webp)}
- .mast{top:52%}
  h1{font-size:min(11.9vw,6.8svh);margin:.4em 0;line-height:1.02}
  h1 span{display:block}
  .frame{background:linear-gradient(#0005,#0000 30%,transparent 53%,transparent 70%,#000e)}
@@ -155,7 +153,7 @@ input{width:100%;accent-color:var(--gold);cursor:ew-resize}
  #controls.active{bottom:1.5%;left:3%;gap:13px}
 }
 @media(max-height:500px) and (orientation:landscape){
- .mast{top:54%}h1{font-size:7.7svh}.honours{font-size:13px}
+ h1{font-size:7.7svh}.honours{font-size:13px}
  header{padding-top:0}.scroll{font-size:8px}#controls,.scroll,.index{bottom:2%}
  .tableau article{align-self:center;margin:0}
 }
@@ -176,10 +174,6 @@ input{width:100%;accent-color:var(--gold);cursor:ew-resize}
 .static .scroll:before{content:'The Player';font-size:10px}
 @media(pointer:fine){
  body{cursor:url(pointer.svg) 9 9,auto}
-}
-@media(prefers-reduced-motion:no-preference){
- #set{animation:unveil 2.8s both}
- @keyframes unveil{0%{filter:brightness(.04)}65%{filter:brightness(.95)}100%{filter:none}}
 }
 @media(max-width:820px){
  #finale a{bottom:14%}
