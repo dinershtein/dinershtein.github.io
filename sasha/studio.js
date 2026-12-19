@@ -17,7 +17,7 @@ void main(){
 
 const common=`
 varying vec3 world,normalWorld,local;
-uniform float timeLight,lightUp,finale,height;
+uniform float timeLight,lightUp,finale,height,reveal;
 uniform vec3 centre;
 float rand(vec2 p){
  vec3 a=fract(vec3(p.xyx)*.1031);
@@ -60,11 +60,12 @@ void main(){
  float g=pow(1.-ray.y,3.);
  float glint=g*(.18+grain*.36)*(.52+fibre*.6);
  vec3 c=(base*patina+amber*glint)*pool()*s*(1.-drop);
- c*=lightUp*(1.-finale*.99);
+ float halo=exp(-.51*dot(p-centre.xz,p-centre.xz));
+ c*=lightUp*reveal*reveal*(.024+.59*halo);
  gl_FragColor=vec4(c,1.);
 }`
 const stone=common+`
-uniform float shell;
+uniform float shell,backgroundStone;
 float panel(float a,float size,float edge){return 1.-smoothstep(size,size+edge,abs(a));}
 void main(){
  vec3 n=normalize(normalWorld);
@@ -93,6 +94,7 @@ void main(){
  c*=smoothstep(-.05,.13,world.y)*.86+.14;
  c*=mix(.45+.46*pool(),.9,finale);
  c*=1.+grain*(.018+.038*(1.-shell));
+ if(backgroundStone>.5)c*=pow(reveal,4.)*(.018+.18*exp(-.7*dot(world.xz-centre.xz,world.xz-centre.xz)));
  gl_FragColor=vec4(c,1.);
 }`
 
@@ -128,7 +130,7 @@ export function studio(canvas){
  r.toneMapping=T.ACESFilmicToneMapping
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(30,1,.1,45)
  const stones=position(102)
- const shared={centre:{value:new T.Vector3()},lightUp:{value:1},timeLight:{value:0},height:{value:4},finale:{value:0}}
+ const shared={reveal:{value:0},centre:{value:new T.Vector3()},lightUp:{value:1},timeLight:{value:0},height:{value:4},finale:{value:0}}
  function material(code,extra){
   return new T.ShaderMaterial({vertexShader:vert,fragmentShader:code,uniforms:{...shared,...extra}})
  }
@@ -143,7 +145,7 @@ export function studio(canvas){
  const fixtures=new T.Group()
  for(let shade=0;shade<2;shade++){
   const batch=[...stones].filter(pair=>pair[1]===shade)
-  const set=new T.InstancedMesh(lens,material(stone,{shell:{value:shade}}),batch.length)
+  const set=new T.InstancedMesh(lens,material(stone,{shell:{value:shade},backgroundStone:{value:1}}),batch.length)
   const pivot=new T.Object3D()
   batch.forEach(([s],i)=>{
    const [x,z]=xy(s)
@@ -152,7 +154,7 @@ export function studio(canvas){
   })
   fixtures.add(set)
  }
- const player=new T.Mesh(lens,material(stone,{shell:{value:0}}))
+ const player=new T.Mesh(lens,material(stone,{shell:{value:0},backgroundStone:{value:0}}))
  scene.add(fixtures,player)
  const [u,v]=xy(record[102])
  const frame=new T.WebGLRenderTarget(1,1,{depthTexture:new T.DepthTexture(1,1),type:r.extensions.has('EXT_color_buffer_float')?T.HalfFloatType:T.UnsignedByteType})
@@ -197,36 +199,42 @@ export function studio(canvas){
    gl.deleteSync(fence)
   }
   const {p,entry,end,pan,lift}=state
-  const travel=smooth(p/.49),fall=clamp((p-.025)/.585),out=smooth((p-.7)/.3)
-  const approach=1-smooth(p/.45),start=1-entry
-  const azimuth=-.53+1.24*travel+.24*Math.sin(p*7)-.9*out+.29*start+pan
-  const angle=.315+.2*travel-.13*out+lift
-  const distance=(portrait?3.7:3.26)+2.25*Math.sin(travel*Math.PI)+.98*travel-.92*start-1.16*out
-  const x=9+travel+.45*Math.sin(travel*Math.PI)
-  const z=13-3*travel-.14*start
-  const goalY=.182+(portrait?.34:.255)*approach+.08*Math.sin(travel*Math.PI)
+  // Follow the same stone from the opening reflection down to Black 103.
+  const approach=smooth(p/.61),orbit=smooth((p-.70)/.3)
+  const descent=clamp(p/.61)
+  const settle=.012*Math.sin(Math.PI*clamp((p-.61)/.042))
+  const h=end?0:(portrait?1.84:1.55)*(1-descent**1.32)+settle+.36*(1-entry)
+  player.position.set(u,.182+h,v)
+  player.rotation.z=end?0:.042*h*(1-entry+.32*Math.sin(p*8))
+  player.rotation.x=end?0:-.012*h
+  const reveal=smooth((p-.045)/.51)
+  fixtures.visible=face.visible=!end&&reveal>0
+  shared.reveal.value=reveal
+  shared.finale.value=Number(end)
+  shared.height.value=h
+  shared.centre.value.set(u,0,v)
   camera.fov=portrait?38:29
   camera.updateProjectionMatrix()
-  camera.position.set(x+Math.sin(azimuth)*distance*Math.cos(angle),goalY+Math.sin(angle)*distance,z+Math.cos(azimuth)*distance*Math.cos(angle))
-  camera.lookAt(x,goalY,z)
-  camera.rotateZ(.043*Math.sin(p*9))
-  fixtures.visible=!end
-  face.visible=!end
-  const h=end?0:(portrait?2.66:1.94)*(1-fall**1.28)+.019*Math.sin(Math.PI*clamp((p-.61)/.042))
-  player.position.set(u,.182+h,v)
-  player.rotation.z=.14*h
-  player.rotation.x=-.19*h
   if(end){
-   camera.position.set(10,1.36,10+(portrait?4.7:3.4))
-   camera.lookAt(10,-.1,10)
+   camera.position.set(u,1.36,v+(portrait?4.7:3.4))
+   camera.lookAt(u,-.1,v)
+   shared.timeLight.value=.25
+   shared.lightUp.value=.42
+   film.focus.value=portrait?4.64:3.32
+  }else{
+   const distance=(portrait?4.25:3.42)+.93*approach-.4*orbit-.19*(1-entry)
+   const bearing=.46*approach+.66*orbit-.14*(1-entry)+pan
+   const elevation=.302+.208*approach-.14*orbit+lift
+   const framing=-(portrait?.49:.29)*(1-approach)+.12*approach
+   const targetY=.182+h+framing-.19*(1-entry)
+   const lateral=distance*Math.cos(elevation)
+   camera.position.set(u+Math.sin(bearing)*lateral,targetY+distance*Math.sin(elevation),v+Math.cos(bearing)*lateral)
+   camera.lookAt(u,targetY,v)
+   shared.timeLight.value=.25+1.15*(1-entry)-.8*approach+.58*orbit+pan*2
+   shared.lightUp.value=.42*smooth(entry)+.47*reveal
+   film.focus.value=distance-.24+framing*Math.sin(elevation)
   }
-  shared.height.value=h
-  shared.finale.value=Number(end)
-  shared.timeLight.value=end?.25:1.55*start+.55-.95*travel+.8*out+pan*3
-  shared.lightUp.value=end?.42:smooth((entry-.13)/.84)
-  shared.centre.value.set(x,0,z)
   film.iris.value=entry
-  film.focus.value=end?(portrait?4.64:3.32):distance-.28+.20*start-.54*Math.sin(Math.PI*travel)
   r.setRenderTarget(frame);r.render(scene,camera)
   r.setRenderTarget(null);r.render(screen,flat)
   fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush()

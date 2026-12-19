@@ -1,5 +1,5 @@
 import {gsap,ScrollTrigger} from './engine.js'
-import {studio} from './studio.js'
+import {studio} from './studio.js?v=7'
 import {game} from './record.js'
 gsap.registerPlugin(ScrollTrigger)
 const el=q=>document.querySelector(q)
@@ -153,7 +153,7 @@ function init(){
   if(p>.015)state.entry=1
   if(state.p<.61&&p>=.61)knock()
   state.p=p;draw()
- }},0).to('.mast',{yPercent:-45,autoAlpha:0,duration:.18},0)
+ }},0).to('.mast',{yPercent:24,autoAlpha:0,duration:.2},0)
  .to('.index,.scroll',{autoAlpha:0,duration:.12},0)
  .to('.move',{opacity:1,duration:.05},.575)
  .to('.move',{opacity:0,duration:.13},.73)

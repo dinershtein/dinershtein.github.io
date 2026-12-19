@@ -34,19 +34,19 @@ nav{display:grid;place-content:center;height:100%;gap:2.3vh}
 nav a{font:clamp(28px,min(7.5vh,7.5vw),88px) Italiana,serif;text-transform:none;letter-spacing:0}
 nav small{display:inline-block;width:4em;vertical-align:middle}
 #dismiss{position:absolute;right:var(--edge);top:4%}
-#set{position:fixed;inset:0;pointer-events:none;background:center/cover url(dusk.webp)}
+#set{position:fixed;inset:0;pointer-events:none;background:center/cover url(opening.webp)}
 #set canvas{width:100%;height:100%;display:block}
 #set.end{background:#000 url(closing.webp) center/cover}
 main{position:relative}
 #overture{height:100svh}
 .film #overture{height:335svh}
 .frame,.tableau{position:sticky;top:0;height:100svh;overflow:hidden}
-.frame{background:linear-gradient(180deg,#0009 0%,#0007 33%,transparent 55%,transparent 71%,#000d)}
-.mast{position:absolute;text-align:center;top:18%;width:100%;text-shadow:0 3px 22px #000b}
+.frame{background:linear-gradient(180deg,#0009 0%,#0000 29%,transparent 55%,transparent 71%,#000d)}
+.mast{position:absolute;text-align:center;top:56%;width:100%;text-shadow:0 3px 22px #000b}
 .eyebrow{display:flex;align-items:center;justify-content:center;gap:22px;letter-spacing:.32em}
 .eyebrow:before,.eyebrow:after{content:'';width:48px;height:1px;background:#d7b17e9c}
 h1,h2,strong,.move span{font:400 5.85vw/1.05 Italiana,serif}
-h1{margin:.25em 0;letter-spacing:.035em;text-transform:uppercase;font-size:min(5.85vw,10svh);white-space:nowrap}
+h1{margin:.25em 0;letter-spacing:.035em;text-transform:uppercase;font-size:min(5.55vw,9.3svh);white-space:nowrap}
 .honours{font:clamp(16px,min(1.47vw,2.7vh),25px) Bodoni,serif;letter-spacing:.018em}
 .honours i{display:inline-block;width:4px;height:4px;background:var(--gold);transform:rotate(45deg);margin:0 .65em .24em}
 .scroll,.index,#controls,.move{position:absolute;bottom:5svh}
@@ -118,11 +118,11 @@ input{width:100%;accent-color:var(--gold);cursor:ew-resize}
 #finale p{color:var(--gold)}
 #finale a{bottom:7%}
 @media(max-aspect-ratio: .94){
- #set:not(.end){background-image:url(portrait.webp)}
- .mast{top:16%}
- h1{font-size:min(11.9vw,8svh);margin:.4em 0;line-height:1.02}
+ #set:not(.end){background-image:url(vertical.webp)}
+ .mast{top:52%}
+ h1{font-size:min(11.9vw,6.8svh);margin:.4em 0;line-height:1.02}
  h1 span{display:block}
- .frame{background:linear-gradient(#0005,#0009 40%,transparent 53%,transparent 70%,#000e)}
+ .frame{background:linear-gradient(#0005,#0000 30%,transparent 53%,transparent 70%,#000e)}
  .index{display:none}
  .scroll{left:auto;right:var(--edge);transform:none;font-size:9px}
 }
@@ -152,7 +152,7 @@ input{width:100%;accent-color:var(--gold);cursor:ew-resize}
  #controls.active{bottom:1.5%;left:3%;gap:13px}
 }
 @media(max-height:500px) and (orientation:landscape){
- .mast{top:21%}h1{font-size:8.3svh}.honours{font-size:13px}
+ .mast{top:54%}h1{font-size:7.7svh}.honours{font-size:13px}
  header{padding-top:0}.scroll{font-size:8px}#controls,.scroll,.index{bottom:2%}
  .tableau article{align-self:center;margin:0}
 }
