@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="opening">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -10,17 +10,17 @@
 <link rel="icon" href="stone.svg">
 <link rel="preload" href="breakfast.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="art.css?v=12">
-<script type="module" src="director.js?v=12"></script>
+<link rel="stylesheet" href="art.css?v=13">
+<script type="module" src="director.js?v=13"></script>
 </head>
 <body>
 <div id="set"><canvas aria-hidden="true"></canvas></div>
 <header>
  <button aria-label="Chapters" id="chapters" aria-controls="contents" aria-expanded="false"><svg viewBox="0 0 32 20"><path d="M1 6h30M1 14h21"/></svg>Chapters</button>
  <a href="#overture" class="signature" aria-label="breakfast — Alexander Dinerchtein, opening"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M1 14h40M1 28h40M14 1v40M28 1v40"/><circle cx="14" cy="14" r="6"/><circle cx="28" cy="28" r="6"/></svg>breakfast</a>
- <button id="audio" aria-pressed="false">Sound <span>off</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></button>
+ <button aria-label="Stone sound" id="audio" aria-pressed="false">Sound <span>off</span><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i></button>
 </header>
-<dialog id="contents">
+<dialog id="contents" aria-label="Chapters">
  <button id="dismiss" aria-label="Close chapters">Close &nbsp; ×</button>
  <nav aria-label="Chapters">
   <a href="#overture"><small>00</small>The Art of Go</a>
@@ -28,7 +28,6 @@
   <a href="#craft"><small>02</small>The Craft</a>
   <a href="#legacy"><small>03</small>The Legacy</a>
   <a href="#game"><small>04</small>The Game</a>
-  <a href="#finale"><small>05</small>The Final Frame</a>
  </nav>
 </dialog>
 <main>
@@ -36,12 +35,11 @@
  <div class="frame">
   <div class="cover"><canvas id="detail" aria-hidden="true"></canvas></div>
   <div class="mast">
-
    <h1>Alexander <span>Dinerchtein</span></h1>
    <p class="honours">Professional Go player, 3p<br>Seven-time European Champion</p>
   </div>
   <a class="scroll" href="#player">Explore<svg viewBox="0 0 18 42"><path d="M9 0v39m-6-6 6 6 6-6"/></svg></a>
-  <a class="index" href="#game">View the game ↗</a>
+  <a class="index" href="#game">View the game ↓</a>
  </div>
 </section>
 <section id="player" class="spread">
@@ -50,7 +48,6 @@
   <figcaption>Lee Chang-ho and Alexander Dinerchtein<br><a href="https://commons.wikimedia.org/wiki/File:Changho-Dinerchtein.jpg">A. Dinerchtein</a> · Monochrome crop · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></figcaption>
  </figure>
  <article>
-  <small>The Player</small>
   <h2>From Kazan<br>to Seoul</h2>
   <p>Alexander Dinerchtein learned Go at six in Kazan. By 1996 he was a 5-dan amateur. That year, Korean professional Cheon Pung-cho invited him to study in Seoul.</p>
   <p>At one of his first schools in Korea, about twenty students were both younger and stronger than he was. In 2002, the Korean Baduk Association awarded him professional status.</p>
@@ -62,32 +59,28 @@
  <div class="tableau">
   <img src="nacre.webp" width="1672" height="941" alt="An illustration of clamshell stones in a turned wooden bowl">
   <article>
-   <small>The Craft</small>
    <h2>Slate, shell<br>and wood</h2>
    <p>Look closely at a white stone. The fine lines across its face trace the growth of a clam shell. Beside it, dark slate catches a narrow band of light.</p>
   </article>
-  <div class="kaya">
-   <img src="wood.jpg" alt="Go stones at the edge of a thick wooden board" width="1280" height="853">
-   <article><small>The Craft</small><h2>The goban</h2><p>Nineteen lines cross nineteen more. Each of the 361 intersections is a place to play. Nine dots help the eye find its bearings.</p></article>
-   <a class="credit" href="https://commons.wikimedia.org/wiki/File:Plateau_de_jeu_de_go_%C3%A9pais.jpg">Loïc Lefebvre · Cropped · CC BY-SA 4.0 ↗</a>
-  </div>
+ </div>
+ <div class="tableau kaya" id="goban">
+  <img src="wood.jpg" alt="Go stones at the edge of a thick wooden board" width="1280" height="853">
+  <article><h2>The goban</h2><p>Nineteen lines cross nineteen more. Each of the 361 intersections is a place to play. Nine dots help the eye find its bearings.</p></article>
+  <a class="credit" href="https://commons.wikimedia.org/wiki/File:Plateau_de_jeu_de_go_%C3%A9pais.jpg">Loïc Lefebvre · Cropped · CC BY-SA 4.0 ↗</a>
  </div>
 </section>
 <section id="legacy">
- <small>The Legacy</small>
  <h2>Seven European titles</h2>
-
  <div class="years"><span>1999</span><span>2000</span><span>2002</span><span>2003</span><span>2004</span><span>2005</span><span>2009</span></div>
  <p>In 1999, Alexander won his first European title with ten wins in ten games. Four consecutive titles followed between 2002 and 2005.</p>
  <a class="source" href="https://eurogofed.org/archives/egc/en/stats/adinerstein/">Tournament archive ↗</a>
 </section>
 <section id="game" class="spread">
  <article>
-  <small>The Game</small>
   <h2>Sibiu, 2014</h2>
   <p>Romania · 8 August 2014</p>
-  <p>In the third round of the European Championship, Alexander played Black against Ilja Shikshin. In the animation, Black plays at L9, one diagonal step from the center. White resigned after move 199.</p>
-  <button class="replay">Watch in 3D &nbsp; ↗</button>
+  <p>In the third round of the European Championship, Alexander played Black against Ilja Shikshin. His stone landed at L9, one diagonal step from the center. White resigned after move 199.</p>
+  <button class="replay">Watch L9 in 3D</button>
   <a class="source" href="https://eurogofed.org/archives/sgf/egc/2014/ec/3-AlexandrDinerstein-IljaShikshin.sgf">Original SGF ↓</a>
  </article>
  <div class="viewer">
@@ -96,14 +89,14 @@
   <input id="seek" type="range" min="0" max="199" value="103" aria-label="Move number">
  </div>
 </section>
-<section id="finale">
- <small>The Final Frame</small>
+<section id="finale" aria-label="The Art of Go">
  <div><p>Alexander Dinerchtein</p><h2>The Art of Go</h2></div>
  <a href="#overture" class="source">Return to the opening ↑</a>
 </section>
 </main>
 <aside id="controls" aria-label="Playback">
- <button id="reverse" aria-label="Reverse playback" aria-pressed="false" title="Reverse playback"><svg viewBox="0 0 28 28"><path d="M9 4 3 10l6 6M4 10h13a7 7 0 0 1 0 14h-5"/></svg></button>
  <button id="play" aria-pressed="false"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="25"/><circle class="progress" cx="26" cy="26" r="25" pathLength="1"/><path class="start" d="M22 18 34 26 22 34Z"/><path class="hold" d="M20 19h4v14h-4ZM28 19h4v14h-4Z"/></svg><span>Play the story</span></button>
+ <button id="reverse" aria-label="Reverse playback" aria-pressed="false" title="Reverse playback"><svg viewBox="0 0 28 28"><path d="M9 4 3 10l6 6M4 10h13a7 7 0 0 1 0 14h-5"/></svg></button>
+ <a id="back-game" href="#game" hidden>Back to game ↓</a>
 </aside>
 </body></html>

@@ -1,8 +1,6 @@
 import {cover} from './cover.js?v=12'
-import {gsap,ScrollTrigger} from './engine.js'
 import {studio} from './studio.js?v=7'
 import {game} from './record.js?v=12'
-gsap.registerPlugin(ScrollTrigger)
 const el=q=>document.querySelector(q)
 const root=document.documentElement
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -10,6 +8,11 @@ const contents=el('#contents')
 game()
 cover(el('#detail'))
 el('#chapters').onclick=()=>{
+ for(const link of contents.querySelectorAll('nav a')){
+  const bounds=el(link.hash).getBoundingClientRect()
+  if(bounds.top<=innerHeight/2&&bounds.bottom>innerHeight/2)link.setAttribute('aria-current','location')
+  else link.removeAttribute('aria-current')
+ }
  contents.showModal()
  root.style.overflow='hidden'
  el('#chapters').ariaExpanded='true'
@@ -51,16 +54,20 @@ function knock(){
 function controls(){
  const controls=el('#controls'),play=el('#play'),reverse=el('#reverse')
  let cursor=0,engaged=false,playing=false,dir=1,request,prior,focusMove=false
+ const back=el('#back-game')
  const length=()=>el('#overture').offsetHeight-el('.frame').offsetHeight
  const max=()=>root.scrollHeight-innerHeight
  const jump=top=>window.scrollTo({top,behavior:'instant'})
  function display(){
   const atTop=scrollY<4,atEnd=scrollY>=max()-2
   controls.classList.toggle('active',!atTop||playing)
+  if(back.hidden===focusMove)back.hidden=!focusMove
   controls.classList.toggle('away',!engaged&&!playing&&scrollY>length()*.95&&!atEnd)
   play.ariaPressed=String(playing)
   reverse.ariaPressed=String(dir<0)
-  const text=playing?'Pause':atTop?'Play the story':atEnd?'Replay':dir===-1?'Play backward':'Resume'
+  const watched=focusMove&&scrollY>=length()*.69-1
+  const text=playing?'Pause':atTop?'Play the story':atEnd?'Replay':
+    dir===-1?'Play backward':watched?'Continue':engaged?'Resume':'Play'
   if(play.lastElementChild.textContent!==text)play.lastElementChild.textContent=text
   el('.progress').style.strokeDashoffset=1-scrollY/max()
  }
@@ -73,14 +80,14 @@ function controls(){
   const dt=Math.min(500,Math.max(0,now-prior))
   prior=now
   const limit=length()
-  const speed=scrollY<limit?limit/12300:innerHeight/6200
+  const speed=scrollY<limit?limit/12300:innerHeight/9000
   const destination=focusMove&&dir>0?limit*.69:dir===1?max():0
   cursor+=dir*speed*dt
   let next=cursor
   const done=dir>0?next>=destination:next<=destination
   if(done)next=destination
   jump(next)
-  if(done){focusMove=false;pause()}
+  if(done){dir=1;pause()}
   else request=requestAnimationFrame(tick)
  }
  function run(){
@@ -90,13 +97,23 @@ function controls(){
   cursor=scrollY;engaged=true;playing=true;prior=performance.now();display()
   request=requestAnimationFrame(tick)
  }
- play.onclick=()=>{if(playing)pause();else run()}
+ play.onclick=()=>{
+  if(playing)return pause()
+  if(focusMove&&scrollY>=length()*.69-1)focusMove=false
+  run()
+ }
  reverse.onclick=()=>{dir*=-1;focusMove=false;run()}
  el('.replay').onclick=()=>{
-  focusMove=true;dir=1;jump(0);run()
+  focusMove=true;dir=1;jump(length()*.16);run()
+  play.focus({preventScroll:true})
  }
- for(const type of ['pointerdown','touchstart','wheel','keydown']){
+ back.onclick=()=>{
+  focusMove=false;engaged=false;pause()
+  el('.replay').focus({preventScroll:true})
+ }
+ for(const type of ['pointerdown','wheel','keydown']){
   addEventListener(type,event=>{
+   if(type==='keydown'&&!['Tab','ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' ','Enter'].includes(event.key))return
    if(type!=='wheel'&&event.target.closest?.('#controls,#audio')&&(!event.key||[' ','Enter'].includes(event.key)))return
    if(playing)pause()
    engaged=false;focusMove=false;dir=1;display()
@@ -106,63 +123,55 @@ function controls(){
  addEventListener('scroll',display,{passive:true})
  display()
 }
-function editorial(){
- root.classList.add('motion')
-
- const track=gsap.timeline({scrollTrigger:{trigger:'#craft',start:'top top',end:'bottom bottom',scrub:.4}})
- track.fromTo('.kaya',{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:1,ease:'power2.inOut'},.22)
- track.from('.kaya article',{opacity:0,x:42,duration:.36},1)
- gsap.from('.years span',{opacity:.15,y:12,stagger:.07,duration:.38,scrollTrigger:{trigger:'.years',start:'top 90%'}})
-}
-const set=el('#set')
+// Tie the shot directly to the scroll position. A chapter jump must not
+// replay the intervening frames or leave the camera catching up.
 function init(){
- const {cpu,update}=studio(el('#set canvas'))
+ const set=el('#set'),canvas=el('#set canvas')
+ const {update}=studio(canvas)
+ const intro=el('#overture'),frame=el('.frame'),finale=el('#finale')
+ const cover=el('.cover')
+ const labels=document.querySelectorAll('.mast,.index,.scroll')
  root.classList.add('film')
- const state={entry:0,p:0,end:false,pan:0,lift:0}
- const canvas=el('#set canvas')
- function draw(){
-  state.entry=state.end?1:Math.min(1,state.p/.16)
-  canvas.style.opacity=state.end?1:Math.min(1,state.p/.075)
-  update({...state})
+ const clamp=x=>Math.max(0,Math.min(1,x))
+ const fade=x=>x*x*(3-2*x)
+ let previous=-1,closing=false,shown=false
+ function render(){
+  const y=scrollY
+  const limit=intro.offsetHeight-frame.offsetHeight
+  const finaleTop=finale.getBoundingClientRect().top
+  const end=finaleTop<innerHeight
+  const visible=y<intro.offsetHeight||end
+  set.style.visibility=visible?'visible':'hidden'
+  const p=clamp(y/limit)
+  if(previous<.61&&previous>=0&&p>=.61&&p<.82)knock()
+  if(p!==previous){
+   const text=1-fade(clamp(p/.14))
+   for(const label of labels){
+    label.style.opacity=text
+    label.style.visibility=text?'visible':'hidden'
+   }
+   cover.style.opacity=1-fade(clamp(p/.16))
+  }
+  // The board leaves with the opening, so there is no empty screen
+  // between the last frame of the move and the biography.
+  if(visible){
+   const offset=end?finaleTop:Math.min(0,limit-y)
+   set.style.transform='translateY('+offset+'px)'
+   if(!shown||p!==previous||end!==closing){
+    const entry=end?1:clamp(p/.16)
+    canvas.style.opacity=entry
+    update({p,entry,end,pan:0,lift:0})
+   }
+  }
+  shown=visible
+  closing=end
+  previous=p
  }
- draw()
- if(!cpu&&matchMedia('(pointer:fine)').matches){
-  addEventListener('pointermove',e=>{
-   if(!state.p||state.p>.2)return
-   gsap.to(state,{pan:.095*(e.clientX/innerWidth-.5),lift:.034*(e.clientY/innerHeight-.5),duration:1.55,overwrite:true,onUpdate:draw})
-  })
- }
- const sequence=gsap.timeline({scrollTrigger:{trigger:'#overture',start:'top top',end:'bottom bottom',scrub:cpu?true:.28}})
- sequence.to({}, {duration:1,onUpdate:function(){
-  const p=this.progress()
-  if(state.p<.61&&p>=.61)knock()
-  state.p=p;draw()
- }},0).to('.mast,.index,.scroll',{autoAlpha:0,y:-22,duration:.095,ease:'power2.out'},0)
- .to('.cover',{autoAlpha:0,duration:.16,ease:'power2.inOut'},0)
- .to(set,{opacity:.02,duration:.18},.82)
- ScrollTrigger.create({trigger:'#finale',start:'top bottom',end:'top top',onUpdate:self=>{
-  state.end=self.progress>0
-  set.classList.toggle('end',state.end)
-  set.style.opacity=.02+.98*self.progress
-  draw()
- },onLeaveBack:()=>{state.end=false;set.classList.remove('end');draw()}})
+ render()
+ addEventListener('scroll',render,{passive:true})
+ addEventListener('resize',render)
  controls()
- ScrollTrigger.refresh()
 }
-function theme(){
- const y=el('header').offsetHeight/2
- const within=id=>{
-  const r=el(id).getBoundingClientRect()
-  return r.top<=y&&r.bottom>y
- }
- const light=within('#player')||within('#legacy')
- root.classList.toggle('paper',light)
- root.classList.toggle('opening',scrollY<innerHeight*.12)
-}
-theme()
-addEventListener('scroll',theme,{passive:true})
-addEventListener('resize',theme)
-if(!reduced)editorial()
 function fallback(){
  el('#set canvas').hidden=true
  el('#audio').hidden=true
