@@ -46,7 +46,7 @@ export function game(){
    ctx.fillStyle=grad;ctx.shadowColor='#220e00b5';ctx.shadowBlur=6;ctx.shadowOffsetY=4
    ctx.beginPath();ctx.arc(0,0,24,0,7);ctx.fill()
    if(code===last){
-    caption='Move '+n+' / 199  ·  '+(white?'White':'Black')+' '+axis[x]+(19-y)
+    caption=n+' / 199  ·  '+(white?'White':'Black')+' '+axis[x]+(19-y)
     ctx.shadowColor='transparent';ctx.strokeStyle=white?'#201812':'#f8db97'
     ctx.lineWidth=3.5;ctx.beginPath();ctx.arc(0,0,10,0,7);ctx.stroke()
    }

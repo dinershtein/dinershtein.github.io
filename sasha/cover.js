@@ -1,10 +1,9 @@
-import {position,xy,record} from './score.js'
+import {position,xy} from './score.js'
 
 // A detail from the same game as the film. Keep the last move in frame
 // while the outer intersections spill past the edges of the page.
 export function cover(canvas) {
  const stones=position(103)
- const last=record[102].slice(0,2)
  const ctx=canvas.getContext('2d')
  function render(){
   const w=canvas.clientWidth,h=canvas.clientHeight
@@ -47,10 +46,6 @@ export function cover(canvas) {
    colors.forEach((c,i)=>gloss.addColorStop([0,.18,.43,.69,.88,1][i],c))
    ctx.fillStyle=gloss;ctx.fill()
    if(!white){ctx.strokeStyle='#dcc19755';ctx.lineWidth=1/unit;ctx.stroke()}
-   if(code===last){
-    ctx.strokeStyle='#ff6140';ctx.lineWidth=.039
-    ctx.beginPath();ctx.arc(0,0,.14,0,7);ctx.stroke()
-   }
    ctx.restore()
   }
  }

@@ -1,7 +1,7 @@
-import {cover} from './cover.js?v=11'
+import {cover} from './cover.js?v=12'
 import {gsap,ScrollTrigger} from './engine.js'
 import {studio} from './studio.js?v=7'
-import {game} from './record.js'
+import {game} from './record.js?v=12'
 gsap.registerPlugin(ScrollTrigger)
 const el=q=>document.querySelector(q)
 const root=document.documentElement
@@ -139,8 +139,6 @@ function init(){
   state.p=p;draw()
  }},0).to('.mast,.index,.scroll',{autoAlpha:0,y:-22,duration:.095,ease:'power2.out'},0)
  .to('.cover',{autoAlpha:0,duration:.16,ease:'power2.inOut'},0)
- .to('.move',{opacity:1,duration:.05},.575)
- .to('.move',{opacity:0,duration:.13},.73)
  .to(set,{opacity:.02,duration:.18},.82)
  ScrollTrigger.create({trigger:'#finale',start:'top bottom',end:'top top',onUpdate:self=>{
   state.end=self.progress>0

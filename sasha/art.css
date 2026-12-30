@@ -41,10 +41,8 @@ main{position:relative}
 #overture{height:100svh}
 .film #overture{height:335svh}
 .frame,.tableau{position:sticky;top:0;height:100svh;overflow:hidden}
-h1,h2,strong,.move span{font:400 5.85vw/1.05 Bodoni,serif}
-.scroll,.index,#controls,.move{position:absolute;bottom:5svh}
-.move{left:50%;text-align:center;transform:translateX(-50%);opacity:0}
-.move span{display:block;font-size:clamp(30px,4vw,70px)}
+h1,h2,strong{font:400 5.85vw/1.05 Bodoni,serif}
+.scroll,.index,#controls{position:absolute;bottom:5svh}
 #controls{position:fixed;left:var(--edge);z-index:4;display:none;align-items:center;gap:23px}
 .film #controls{display:flex}
 #play svg{width:50px;color:var(--accent,var(--gold))}
@@ -120,7 +118,6 @@ h1 span{display:block}
 .scroll{left:50%;transform:translateX(-50%);flex-direction:row-reverse}
 .scroll svg{width:13px;height:29px}
 .index{right:var(--edge);font-size:13px}
-.index:before{content:'';border:2px solid #ff6140;width:9px;height:9px;border-radius:50%}
 #play svg{color:#fff;background:var(--red);border-radius:50%;transition:transform .2s ease-out}
 #play:hover svg{transform:scale(1.07)}
 #play circle{opacity:0}
@@ -148,7 +145,6 @@ article p,#legacy p{text-wrap:pretty}
  .tableau article{width:95%;padding:0 7vw;align-self:end;margin-bottom:12vh}
  .tableau img{mask-image:linear-gradient(black 15%,#0004 61%,transparent)}
  .kaya img{object-position:center}
- .move{bottom:15%}
  #controls.active{bottom:2%;left:3%}
  #finale a{bottom:14%}
 }
@@ -201,4 +197,3 @@ article p,#legacy p{text-wrap:pretty}
  #detail{top:44%;height:45%}
  .honours{margin-top:1.6svh}
 }
-@media(max-width:360px){.index span{display:none}}
