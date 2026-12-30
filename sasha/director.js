@@ -1,3 +1,4 @@
+import {cover} from './cover.js'
 import {gsap,ScrollTrigger} from './engine.js'
 import {studio} from './studio.js?v=7'
 import {game} from './record.js'
@@ -7,6 +8,7 @@ const root=document.documentElement
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
 const contents=el('#contents')
 game()
+cover(el('#detail'))
 el('#chapters').onclick=()=>{
  contents.showModal()
  root.style.overflow='hidden'
@@ -48,7 +50,7 @@ function knock(){
 }
 function controls(){
  const controls=el('#controls'),play=el('#play'),reverse=el('#reverse')
- let engaged=false,playing=false,dir=1,request,prior,focusMove=false
+ let cursor=0,engaged=false,playing=false,dir=1,request,prior,focusMove=false
  const length=()=>el('#overture').offsetHeight-el('.frame').offsetHeight
  const max=()=>root.scrollHeight-innerHeight
  const jump=top=>window.scrollTo({top,behavior:'instant'})
@@ -58,7 +60,7 @@ function controls(){
   controls.classList.toggle('away',!engaged&&!playing&&scrollY>length()*.95&&!atEnd)
   play.ariaPressed=String(playing)
   reverse.ariaPressed=String(dir<0)
-  const text=playing?'Pause':atTop?'Play the experience':atEnd?'Replay':dir===-1?'Play backward':'Resume'
+  const text=playing?'Pause':atTop?'Play the story':atEnd?'Replay':dir===-1?'Play backward':'Resume'
   if(play.lastElementChild.textContent!==text)play.lastElementChild.textContent=text
   el('.progress').style.strokeDashoffset=1-scrollY/max()
  }
@@ -73,7 +75,8 @@ function controls(){
   const limit=length()
   const speed=scrollY<limit?limit/12300:innerHeight/6200
   const destination=focusMove&&dir>0?limit*.69:dir===1?max():0
-  let next=scrollY+dir*Math.max(1,Math.round(speed*dt))
+  cursor+=dir*speed*dt
+  let next=cursor
   const done=dir>0?next>=destination:next<=destination
   if(done)next=destination
   jump(next)
@@ -84,7 +87,7 @@ function controls(){
   if(playing)cancelAnimationFrame(request)
   if(scrollY>=max()-2&&dir===1)jump(0)
   if(scrollY<2&&dir===-1)dir=1
-  engaged=true;playing=true;prior=performance.now();display()
+  cursor=scrollY;engaged=true;playing=true;prior=performance.now();display()
   request=requestAnimationFrame(tick)
  }
  play.onclick=()=>{if(playing)pause();else run()}
@@ -105,25 +108,11 @@ function controls(){
 }
 function editorial(){
  root.classList.add('motion')
- const reveal=(target,options)=>gsap.from(target,{...options,scrollTrigger:{trigger:target,start:'top 89%',end:'top 40%',scrub:.4}})
- reveal('.print',{clipPath:'inset(0 100% 0 0)'})
- reveal('#player article',{opacity:.15,y:55})
- reveal('#game .viewer',{opacity:0,y:52,rotate:2})
+
  const track=gsap.timeline({scrollTrigger:{trigger:'#craft',start:'top top',end:'bottom bottom',scrub:.4}})
  track.fromTo('.kaya',{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:1,ease:'power2.inOut'},.22)
  track.from('.kaya article',{opacity:0,x:42,duration:.36},1)
- gsap.from('.stats strong',{y:45,clipPath:'inset(100% 0 0 0)',stagger:.16,duration:.95,scrollTrigger:{trigger:'.stats',start:'top 78%',toggleActions:'play none none reverse'}})
- gsap.from('.years span',{opacity:.05,y:14,stagger:.13,scrollTrigger:{trigger:'.years',start:'top 82%',toggleActions:'play none none reverse'}})
- reveal('#finale div',{opacity:.12,letterSpacing:'.1em'})
- if(matchMedia('(pointer:fine)').matches){
-  for(const button of document.querySelectorAll('header button,#play,.replay')){
-   button.onpointermove=e=>{
-    const rect=button.getBoundingClientRect()
-    gsap.to(button,{x:(e.clientX-rect.left-rect.width/2)*.11,y:(e.clientY-rect.top-rect.height/2)*.24,duration:.38,overwrite:true})
-   }
-   button.onpointerleave=()=>gsap.to(button,{x:0,y:0,duration:.5,overwrite:true})
-  }
- }
+ gsap.from('.years span',{opacity:.15,y:12,stagger:.07,duration:.38,scrollTrigger:{trigger:'.years',start:'top 90%'}})
 }
 const set=el('#set')
 function init(){
@@ -132,7 +121,6 @@ function init(){
  const state={entry:0,p:0,end:false,pan:0,lift:0}
  const canvas=el('#set canvas')
  function draw(){
-  // Nothing is lit at rest, including on the way back to the top.
   state.entry=state.end?1:Math.min(1,state.p/.16)
   canvas.style.opacity=state.end?1:Math.min(1,state.p/.075)
   update({...state})
@@ -149,9 +137,8 @@ function init(){
   const p=this.progress()
   if(state.p<.61&&p>=.61)knock()
   state.p=p;draw()
- }},0).to('.mast',{top:'69%',duration:.12,ease:'power2.out'},0)
- .to('.mast',{autoAlpha:0,duration:.13},.055)
- .to('.index,.scroll',{autoAlpha:0,duration:.12},0)
+ }},0).to('.mast,.index,.scroll',{autoAlpha:0,y:-22,duration:.095,ease:'power2.out'},0)
+ .to('.cover',{autoAlpha:0,duration:.16,ease:'power2.inOut'},0)
  .to('.move',{opacity:1,duration:.05},.575)
  .to('.move',{opacity:0,duration:.13},.73)
  .to(set,{opacity:.02,duration:.18},.82)
@@ -164,6 +151,19 @@ function init(){
  controls()
  ScrollTrigger.refresh()
 }
+function theme(){
+ const y=el('header').offsetHeight/2
+ const within=id=>{
+  const r=el(id).getBoundingClientRect()
+  return r.top<=y&&r.bottom>y
+ }
+ const light=scrollY<innerHeight*(root.classList.contains("film") ? .19 : 1)||within('#player')||within('#legacy')
+ root.classList.toggle('paper',light)
+ root.classList.toggle('opening',scrollY<innerHeight*.12)
+}
+theme()
+addEventListener('scroll',theme,{passive:true})
+addEventListener('resize',theme)
 if(!reduced)editorial()
 function fallback(){
  el('#set canvas').hidden=true
