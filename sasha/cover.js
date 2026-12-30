@@ -13,7 +13,7 @@ export function cover(canvas) {
   const unit=Math.max(w/8,h/9)
   const x0=w*.61,y0=h*.55
   ctx.setTransform(unit*d,0,0,unit*d,x0*d,y0*d)
-  ctx.strokeStyle='#483e32aa'
+  ctx.strokeStyle='#dcc19766'
   ctx.lineWidth=1/unit
   ctx.beginPath()
   for(let i=-10;i<=8;i++){
@@ -21,7 +21,7 @@ export function cover(canvas) {
    ctx.moveTo(i,-10);ctx.lineTo(i,8)
   }
   ctx.stroke()
-  ctx.fillStyle='#25221e'
+  ctx.fillStyle='#dcc197'
   for(const x of [-7,-1,5])for(const y of [-7,-1,5]){
    ctx.beginPath();ctx.arc(x,y,.055,0,7);ctx.fill()
   }
@@ -32,9 +32,9 @@ export function cover(canvas) {
    ctx.save()
    ctx.translate(x,y)
    ctx.beginPath();ctx.arc(0,0,.473,0,7)
-   ctx.fillStyle='#30271f'
+   ctx.fillStyle='#000000'
    for(const [blur,offset,strength] of [[.135,.12,.37],[.045,.04,.48]]){
-    ctx.shadowColor='rgba(53,34,13,'+strength+')'
+    ctx.shadowColor='rgba(0,0,0,'+strength+')'
     ctx.shadowOffsetX=offset*unit*d*.64
     ctx.shadowOffsetY=offset*unit*d
     ctx.shadowBlur=blur*unit*d
@@ -43,9 +43,10 @@ export function cover(canvas) {
    ctx.shadowColor='transparent'
    const gloss=ctx.createRadialGradient(-.2,-.26,0,-.08,-.09,.59)
    const colors=white?['#ffffff','#fffefa','#f4f1e7','#ded8ca','#b3ac9d','#eee6d4']:
-    ['#696865','#444441','#242423','#151514','#090908','#302e29']
+    ['#94918b','#555451','#242423','#151514','#090908','#514e48']
    colors.forEach((c,i)=>gloss.addColorStop([0,.18,.43,.69,.88,1][i],c))
    ctx.fillStyle=gloss;ctx.fill()
+   if(!white){ctx.strokeStyle='#dcc19755';ctx.lineWidth=1/unit;ctx.stroke()}
    if(code===last){
     ctx.strokeStyle='#ff6140';ctx.lineWidth=.039
     ctx.beginPath();ctx.arc(0,0,.14,0,7);ctx.stroke()

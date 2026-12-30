@@ -98,7 +98,7 @@ input{width:100%;accent-color:var(--accent,var(--gold));cursor:ew-resize}
 #finale p{color:var(--accent,var(--gold))}
 #finale a{bottom:7%}
 header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;padding:2.6svh var(--edge);gap:3vw;background:linear-gradient(#080808ef,transparent);transition:color .2s ease-out}
-.paper header,#player,#legacy,.opening #controls:not(.active),.mast,.scroll,.index{color:var(--black);--accent:var(--red)}
+.paper header,#player,#legacy{color:var(--black);--accent:var(--red)}
 .paper header{background:linear-gradient(var(--paper) 18%,#f4f0e6e0 56%,transparent)}
 .opening header{background:none}
 .signature{order:-2;margin-right:auto;font:italic 32px/1.3 Bodoni,serif;text-transform:none;letter-spacing:-.04em;display:flex;align-items:center;gap:12px}
@@ -110,7 +110,7 @@ header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;p
 #chapters svg{color:inherit}
 #chapters path{stroke-width:1.6}
 header button,.scroll,.index,#play,.source,.replay{font:500 14px/1.4 Manrope,sans-serif;letter-spacing:0;text-transform:none}
-.cover{position:absolute;inset:0;background:var(--paper);overflow:hidden}
+.cover{position:absolute;inset:0;background:#000;overflow:hidden}
 #detail{position:absolute;height:100%;width:61%;right:-2%;top:0;mask-image:linear-gradient(to right,transparent 1%,#0002 12%,#000 26%),linear-gradient(transparent 10%,black 28%,black 72%,transparent 86%);mask-composite:intersect}
 .mast{position:absolute;left:var(--edge);top:47%;transform:translateY(-50%)}
 h1{font-size:min(8.65vw,14svh);line-height:.99;letter-spacing:-.04em}
@@ -120,7 +120,7 @@ h1 span{display:block}
 .scroll{left:50%;transform:translateX(-50%);flex-direction:row-reverse}
 .scroll svg{width:13px;height:29px}
 .index{right:var(--edge);font-size:13px}
-.index:before{content:'';border:2px solid var(--red);width:9px;height:9px;border-radius:50%}
+.index:before{content:'';border:2px solid #ff6140;width:9px;height:9px;border-radius:50%}
 #play svg{color:#fff;background:var(--red);border-radius:50%;transition:transform .2s ease-out}
 #play:hover svg{transform:scale(1.07)}
 #play circle{opacity:0}

@@ -1,4 +1,4 @@
-import {cover} from './cover.js'
+import {cover} from './cover.js?v=11'
 import {gsap,ScrollTrigger} from './engine.js'
 import {studio} from './studio.js?v=7'
 import {game} from './record.js'
@@ -157,7 +157,7 @@ function theme(){
   const r=el(id).getBoundingClientRect()
   return r.top<=y&&r.bottom>y
  }
- const light=scrollY<innerHeight*(root.classList.contains("film") ? .19 : 1)||within('#player')||within('#legacy')
+ const light=within('#player')||within('#legacy')
  root.classList.toggle('paper',light)
  root.classList.toggle('opening',scrollY<innerHeight*.12)
 }
